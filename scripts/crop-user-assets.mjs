@@ -57,16 +57,30 @@ async function sizeOf(buf) {
   return `${m.width}x${m.height}`
 }
 
-async function buildCard(file, outName) {
-  const rotated = await sharp(path.join(DIR, file)).rotate(ROTATE_CARD).toBuffer()
-  const rInfo = await sharp(rotated).metadata()
+/**
+ * Cards supplied as clean scans (recto.jpeg / verso.jpeg), replacing the phone
+ * photos. Same output contract as before — a PORTRAIT 858x1382 canvas whose printed
+ * content lies rotated 90° CCW, with the rounded corners applied in CSS.
+ *
+ *  - recto.jpeg is a LANDSCAPE card, so it gets rotate(270) (= 90° CCW) to land in
+ *    the same orientation as the old faces.
+ *  - verso.jpeg is already PORTRAIT with the wave on the right edge, which is where
+ *    the old verso carried it, so it needs no turn. It sits on a black backdrop and
+ *    has its own ~58px rounded corners, so it is cropped to the measured card bounds
+ *    (x 19..702, y 12..1070) pulled in by 20px: (20,20) is the inset at which the
+ *    crop corner falls inside a 58px radius (>= 0.293 * 58 = 17), so no black survives.
+ */
+async function buildCard(file, outName, { rotate = 0, crop = null } = {}) {
+  let img = sharp(path.join(DIR, file)).rotate(rotate)
+  if (crop) {
+    img = sharp(await img.toBuffer()).extract(crop)
+  }
+  const cropped = await img.toBuffer()
+  const rInfo = await sharp(cropped).metadata()
   const out = path.join(DIR, outName)
-  // `cover` on a centre crop: the photos are 0.644/0.653 against the target
-  // 0.6208, so ~4% of the width is trimmed evenly. The crop is checked by eye
-  // against the donor's recto.png after this runs, not assumed.
-  await sharp(rotated)
+  await sharp(cropped)
     .resize({ width: CARD_W, height: CARD_H, fit: 'cover', position: 'centre' })
-    .jpeg({ quality: 82, mozjpeg: true })
+    .jpeg({ quality: 88, mozjpeg: true })
     .toFile(out)
   const kb = (fs.statSync(out).size / 1024).toFixed(0)
   console.log(
@@ -163,8 +177,13 @@ async function buildSplashIcon() {
 }
 
 async function main() {
-  await buildCard('etudiant.jpeg', 'card-recto.jpg')
-  await buildCard('resident.jpeg', 'card-verso.jpg')
+  await buildCard('recto.jpeg', 'card-recto.jpg', {
+    rotate: 270,
+    crop: { left: 4, top: 4, width: 654 - 8, height: 1080 - 8 },
+  })
+  await buildCard('verso.jpeg', 'card-verso.jpg', {
+    crop: { left: 39, top: 32, width: 642, height: 1020 },
+  })
   await buildAvatar()
   await compareLogoSources()
   await buildSplashIcon()

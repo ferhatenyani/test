@@ -155,7 +155,7 @@ export default function Cards() {
         (qa/PENDING.md BLOCKED-ON-USER #3), so 16 is the user's "more space", not a
         transcribed number — the single dial is the +16.
       */}
-      <div className="flex-1 flex items-start justify-center px-4 pt-[calc(max(8px,var(--safe-top))+16px)] pb-[120px]">
+      <div className="flex-1 flex items-start justify-center px-4 pt-[calc(max(8px,var(--safe-top))+48px)] pb-[120px]">
         <div
           data-testid="card-stage"
           className="relative w-[80vw] max-w-[344px] aspect-[429/691] [perspective:1200px]"
