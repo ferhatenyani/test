@@ -33,7 +33,7 @@
       centre at 46.8% of the viewport height (the capture's logo box is x
       135.3..222.7, y 346.7..383.3 CSS in a 360x780 frame, so 88 CSS px wide).
 
-      The mark is public/assets/splash-logo.png — the real artwork, trimmed to its
+      The mark is public/assets/splash-logo.webp — the real artwork, trimmed to its
       ink box from logo-progress.png — NOT a redrawn SVG, and not the launcher
       icon: the OS splash can only ever show the manifest icon, so an in-app layer
       is the only way to get this image on the first frame. main.jsx removes it
@@ -44,7 +44,7 @@
       are one continuous field with no white flash between them.
     -->
     <div id="boot-splash" aria-hidden="true">
-      <img src="/assets/splash-logo.png" alt="" draggable="false" />
+      <img src="/assets/splash-logo.webp" alt="" draggable="false" />
     </div>
     <style>
       #boot-splash {

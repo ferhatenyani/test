@@ -13,11 +13,11 @@ import { useLang } from '../context/LangContext'
  * invented to make the code look mirrored, which is the same false-mirror
  * mistake already refuted for the tile grid and the field icon.
  */
-const SLIDE_1 = '/assets/banner-1-studentcamp.png'
+const SLIDE_1 = '/assets/banner-1-studentcamp.webp'
 const slidesFor = (lang) =>
   lang === 'ar'
-    ? [SLIDE_1, '/assets/banner-2-matricule-ar.png']
-    : [SLIDE_1, '/assets/banner-2-matricule.png']
+    ? [SLIDE_1, '/assets/banner-2-matricule-ar.webp']
+    : [SLIDE_1, '/assets/banner-2-matricule.webp']
 
 /**
  * Two banners, manual swipe only (no autoplay).

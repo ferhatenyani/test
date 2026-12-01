@@ -80,7 +80,7 @@ async function buildCard(file, outName, { rotate = 0, crop = null } = {}) {
   const out = path.join(DIR, outName)
   await sharp(cropped)
     .resize({ width: CARD_W, height: CARD_H, fit: 'cover', position: 'centre' })
-    .jpeg({ quality: 88, mozjpeg: true })
+    .webp({ quality: 86, effort: 6 })
     .toFile(out)
   const kb = (fs.statSync(out).size / 1024).toFixed(0)
   console.log(
@@ -97,30 +97,30 @@ async function buildAvatar() {
   // clipping the hair, which a dead-centre crop does.
   const side = width
   const top = Math.round((height - side) * 0.42)
-  const out = path.join(DIR, 'avatar.jpg')
-  await sharp(rotated).extract({ left: 0, top, width: side, height: side }).resize(240, 240).jpeg({ quality: 82, mozjpeg: true }).toFile(out)
-  console.log(`pic.jpeg  rotated ${width}x${height} → square ${side}@top=${top} → avatar.jpg 240x240 ${(fs.statSync(out).size / 1024).toFixed(0)}KB`)
+  const out = path.join(DIR, 'avatar.webp')
+  await sharp(rotated).extract({ left: 0, top, width: side, height: side }).resize(240, 240).webp({ quality: 84, effort: 6 }).toFile(out)
+  console.log(`pic.jpeg  rotated ${width}x${height} → square ${side}@top=${top} → avatar.webp 240x240 ${(fs.statSync(out).size / 1024).toFixed(0)}KB`)
 }
 
 async function compareLogoSources() {
   const crop = { left: 199, top: 516, width: 140, height: 64 }
   const buf = await sharp(path.join(DIR, 'loadingPage.jpeg')).rotate().extract(crop).toBuffer()
   const a = await sharp(buf).metadata()
-  const b = await sharp(path.join(DIR, 'logo-progress.png')).metadata()
+  const b = await sharp(path.join(DIR, 'logo-progress.webp')).metadata()
   console.log(
     `\nloadingPage.jpeg logo crop ${a.width}x${a.height} (aspect ${(a.width / a.height).toFixed(2)})   ` +
-      `logo-progress.png ${b.width}x${b.height} (aspect ${(b.width / b.height).toFixed(2)})`,
+      `logo-progress.webp ${b.width}x${b.height} (aspect ${(b.width / b.height).toFixed(2)})`,
   )
 
-  // The two are the SAME wordmark; logo-progress.png is the real artwork at ~4x the
+  // The two are the SAME wordmark; logo-progress.webp is the real artwork at ~4x the
   // crop's resolution and carries alpha, so it is the source for the splash mark.
   // Trimming it to the ink box reproduces the crop's framing without the JPEG mush.
-  const trimmedBuf = await sharp(path.join(DIR, 'logo-progress.png')).trim({ threshold: 8 }).toBuffer()
+  const trimmedBuf = await sharp(path.join(DIR, 'logo-progress.webp')).trim({ threshold: 8 }).toBuffer()
   const t = await sharp(trimmedBuf).metadata()
-  const out = path.join(DIR, 'splash-logo.png')
-  await sharp(trimmedBuf).png().toFile(out)
+  const out = path.join(DIR, 'splash-logo.webp')
+  await sharp(trimmedBuf).webp({ lossless: true }).toFile(out)
   console.log(
-    `splash-logo.png ${t.width}x${t.height} (aspect ${(t.width / t.height).toFixed(2)}) trimmed from logo-progress.png ` +
+    `splash-logo.webp ${t.width}x${t.height} (aspect ${(t.width / t.height).toFixed(2)}) trimmed from logo-progress.webp ` +
       `— reference ink aspect ${(a.width / a.height).toFixed(2)}`,
   )
   // Reference geometry, CSS px (device / 1.5): box x 135.3..222.7, y 346.7..383.3 in
@@ -158,7 +158,7 @@ const SPLASH_MARK_RATIO = 0.703
 
 async function buildSplashIcon() {
   for (const size of SPLASH_SIZES) {
-    const mark = await sharp(path.join(DIR, 'splash-logo.png'))
+    const mark = await sharp(path.join(DIR, 'splash-logo.webp'))
       .resize({ width: Math.round(size * SPLASH_MARK_RATIO) })
       .png()
       .toBuffer()
@@ -177,11 +177,11 @@ async function buildSplashIcon() {
 }
 
 async function main() {
-  await buildCard('recto.jpeg', 'card-recto.jpg', {
+  await buildCard('recto.jpeg', 'card-recto.webp', {
     rotate: 270,
     crop: { left: 4, top: 4, width: 654 - 8, height: 1080 - 8 },
   })
-  await buildCard('verso.jpeg', 'card-verso.jpg', {
+  await buildCard('verso.jpeg', 'card-verso.webp', {
     crop: { left: 39, top: 32, width: 642, height: 1020 },
   })
   await buildAvatar()

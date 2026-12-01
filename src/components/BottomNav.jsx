@@ -5,9 +5,9 @@ import GlyphMask from '../components/GlyphMask'
 import { useLang } from '../context/LangContext'
 
 const ITEMS = [
-  { path: '/home', key: 'home', icon: '/assets/nav/home.png' },
-  { path: '/cards', key: 'cards', icon: '/assets/nav/cards.png' },
-  { path: '/profile', key: 'profile', icon: '/assets/nav/profile.png' },
+  { path: '/home', key: 'home', icon: '/assets/nav/home.webp' },
+  { path: '/cards', key: 'cards', icon: '/assets/nav/cards.webp' },
+  { path: '/profile', key: 'profile', icon: '/assets/nav/profile.webp' },
 ]
 
 /**

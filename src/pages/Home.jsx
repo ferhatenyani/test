@@ -90,7 +90,7 @@ export default function Home() {
               ) : (
                 <GlyphMask
                   data-qa={`tileGlyph-${i}`}
-                  src={`/assets/tiles/${service.icon}.png`}
+                  src={`/assets/tiles/${service.icon}.webp`}
                   size={20}
                   className="text-white"
                 />

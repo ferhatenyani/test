@@ -93,7 +93,7 @@ export default function Profile() {
       >
         <img
           data-qa="qaAvatar"
-          src="/assets/avatar.jpg"
+          src="/assets/avatar.webp"
           alt={nameOf(isRtl)}
           className="h-[48px] w-[48px] rounded-full object-cover object-top shadow-[0_2px_10px_rgba(0,0,0,0.18)] ring-[2px] ring-hairline select-none dark:ring-[#21252e]"
           draggable={false}

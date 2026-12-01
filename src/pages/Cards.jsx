@@ -177,8 +177,8 @@ export default function Cards() {
             className="w-full h-full [transform-style:preserve-3d] [transform-origin:center] touch-none select-none"
           >
             {/*
-              Real card artwork, not a mock. public/assets/card-recto.jpg and
-              card-verso.jpg come from scripts/crop-user-assets.mjs, which emits BOTH
+              Real card artwork, not a mock. public/assets/card-recto.webp and
+              card-verso.webp come from scripts/crop-user-assets.mjs, which emits BOTH
               faces at the same 858x1382 — the donor's recto.png ratio (429x691) at
               2x. The donor's own two files are not the same size (429x691 vs
               593x948), so the recto is the canonical one.
@@ -192,7 +192,7 @@ export default function Cards() {
               style={{ transform: 'rotateY(0deg)' }}
             >
               <img
-                src="/assets/card-recto.jpg"
+                src="/assets/card-recto.webp"
                 alt={t('cards.front')}
                 className="h-full w-full select-none object-cover"
                 draggable={false}
@@ -205,7 +205,7 @@ export default function Cards() {
               style={{ transform: 'rotateY(180deg)' }}
             >
               <img
-                src="/assets/card-verso.jpg"
+                src="/assets/card-verso.webp"
                 alt={t('cards.back')}
                 className="h-full w-full select-none object-cover"
                 draggable={false}

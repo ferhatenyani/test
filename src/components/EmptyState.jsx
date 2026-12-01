@@ -125,7 +125,7 @@ export default function EmptyState({ variant = 'sad-box', caption = 'strong' }) 
       <div className={`flex flex-col items-center ${chips ? 'pt-[23.1px]' : 'pt-[79.6px]'}`}>
         <img
           data-qa="svcArt"
-          src="/assets/empty-sad-box.png"
+          src="/assets/empty-sad-box.webp"
           alt=""
           className="w-[302.7px] max-w-full select-none pointer-events-none"
           draggable={false}

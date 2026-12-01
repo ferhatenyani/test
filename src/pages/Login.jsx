@@ -260,7 +260,7 @@ export default function Login() {
           >
             <img
               data-qa="logo"
-              src="/assets/logo-progress.png"
+              src="/assets/logo-progress.webp"
               alt="PROGRES — Ministry of Higher Education and Scientific Research"
               className="logo-ink w-[200px] h-auto select-none pointer-events-none"
               draggable={false}
